@@ -1519,7 +1519,7 @@ async function submitAdd(e){
 }
 
 /* ---------- notifiche push ---------- */
-const NOTIFY_URL='https://dzhberinyqovtlznpgxb.supabase.co/functions/v1/chill-notify';
+const NOTIFY_URL='https://apvoylnsnrdxdjwqxjtx.supabase.co/functions/v1/chill-notify';
 const BELL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>';
 const isIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const inApp=()=>window.navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
@@ -1573,7 +1573,7 @@ function notify(body,opts){
 }
 
 /* ---------- Supabase ---------- */
-const SB_URL='https://dzhberinyqovtlznpgxb.supabase.co', SB_KEY='sb_publishable_sWfahC-5A5j_bt_6XhsagQ_K_5qqin7';
+const SB_URL='https://apvoylnsnrdxdjwqxjtx.supabase.co', SB_KEY='sb_publishable_l76o0Weogfv5dMpgwDV-hA_zt2yi2Hd';
 async function rpc(fn,args){ if(!state.sb) throw {code:'offline'}; const {data,error}=await state.sb.rpc(fn,{p_pin:'',...args}); if(error) throw {code:'db',message:error.message}; return data; }
 const toMov=r=>({id:r.id,ts:Date.parse(r.ts),tipo:r.tipo,chi:r.chi,importo:+r.importo,vincita:+r.vincita,quota:r.quota==null?null:+r.quota,esito:r.esito,nota:r.nota||''});
 const toDebt=r=>({id:r.id,ts:Date.parse(r.ts),tipo:r.tipo,da:r.da,a:r.a,parti:r.parti||[],importo:+r.importo,nota:r.nota||'',dove:r.dove||'',chiuso:!!r.chiuso,chiusoCome:r.chiuso_come||null,chiusoTs:r.chiuso_ts?Date.parse(r.chiuso_ts):null});
@@ -1796,7 +1796,7 @@ for(const k of ['sStake','sNn','sLegs','sOdd','sMargin']) $(k).addEventListener(
 $('sTarget').addEventListener('change',e=>{ SIM.sTarget=e.target.value; renderSim(); });
 
 /* ---------- aggiornamento automatico della pagina ---------- */
-const PAGE_VERSION='202611181745';
+const PAGE_VERSION='202612082039';
 try{ if('serviceWorker' in navigator){ navigator.serviceWorker.register('push-sw.js').then(()=>refreshPush()).catch(()=>refreshPush()); } else refreshPush(); }catch(_){ refreshPush(); }
 async function checkVersion(){ try{ const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'}); if(!r.ok) return; const j=await r.json(); if(j&&j.v&&j.v!==PAGE_VERSION && $('sheet').hidden) location.replace(location.pathname+'?v='+encodeURIComponent(j.v)+location.hash); }catch(_){} }
 setInterval(checkVersion,60000);
